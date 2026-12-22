@@ -1,11 +1,11 @@
 <!DOCTYPE html>
 <html lang="ko"><head><meta charset="utf-8">
-<title>원본 쉐도잉</title>
+<title>쉐도잉</title>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<!-- The learner's own API key is kept in this browser only; this policy lets the page talk to Google's API and the YouTube player and nothing else. -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'none';script-src 'self' https://www.youtube.com;frame-src https://www.youtube.com;connect-src https://generativelanguage.googleapis.com;style-src 'unsafe-inline' https://fonts.googleapis.com;font-src https://fonts.gstatic.com;img-src 'self' data:;media-src blob:;base-uri 'none';form-action 'none'">
+<!-- The learner's own API key is kept in this browser and sent only to Google's API. Sound files of podcasts can be on any server, so reading from any https address is allowed; scripts only from here, YouTube and Apple's podcast directory. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none';script-src 'self' https://www.youtube.com https://itunes.apple.com;frame-src https://www.youtube.com;connect-src https:;style-src 'unsafe-inline' https://fonts.googleapis.com;font-src https://fonts.gstatic.com;img-src 'self' data:;media-src blob:;base-uri 'none';form-action 'none'">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@500;700&family=IBM+Plex+Sans+KR:wght@400;600;700&display=swap">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#fff,#08272f);--ink:light-dark(#0b2f3a,#e9f6f7);--soft:light-dark(#4a6872,#a9c8ce);--field:light-dark(#e2f5f6,#0f3a45);--line:light-dark(#b9dde0,#235461);--deep:light-dark(#0b5566,#7fdbe4);--on:light-dark(#fff,#06242c);--hot:light-dark(#b3246f,#ff9cce);--hotbg:light-dark(#fde6f1,#4a1d38)}
@@ -37,8 +37,9 @@ input{width:100%;min-height:54px;border:2px solid var(--line);border-radius:12px
 #toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:12px 18px;border-radius:12px;width:max-content;max-width:92vw;z-index:9}#toast:empty{display:none}
 button:disabled{opacity:.55;cursor:default}summary{cursor:pointer;padding:10px 0;font-weight:600}
 #wait:not(:empty){margin-bottom:18px}
+.ctl.two{grid-template-columns:1fr 1fr}#run{min-height:64px;font-size:21px}
 </style></head><body>
-<header><h1>원본 쉐도잉</h1><button id="back" data-a="home" hidden>목록</button></header>
+<header><h1>쉐도잉</h1><button id="back" data-a="home" hidden>목록</button></header>
 <div id="stage" hidden><div><div id="yt"></div></div></div>
 <main id="main"></main><div id="toast" role="status"></div>
 <script src="shadow.js"></script>
