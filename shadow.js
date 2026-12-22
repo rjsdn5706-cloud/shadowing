@@ -5,7 +5,7 @@
 const $=i=>document.getElementById(i),esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'),S=x=>String(x??'').trim(),A_=x=>Array.isArray(x)?x:[];
 const nap=ms=>new Promise(r=>setTimeout(r,ms)),get=(k,d)=>{try{return JSON.parse(localStorage.getItem('sh:'+k))??d}catch{return d}},put=(k,v)=>{try{localStorage.setItem('sh:'+k,JSON.stringify(v));return true}catch{return false}},drop=k=>{try{localStorage.removeItem('sh:'+k)}catch{}};
 let tt;const toast=(s,ms=6000)=>{$('toast').textContent=s;clearTimeout(tt);tt=setTimeout(()=>$('toast').textContent='',ms)};
-const API='https://generativelanguage.googleapis.com/v1beta/',FIRST=45,PART=150,PODPART=150,CAP=600,GROUP=5;
+const API='https://generativelanguage.googleapis.com/v1beta/',FIRST=45,PART=150,PODPART=150,CAP=600;
 const set=Object.assign({hush:false},get('set',{}));
 let key=get('key',''),list=get('list',[]),V=null,i=0,ask=!key,pending='';
 // What happened, without the key, so that a problem on the phone can be copied and sent
@@ -199,11 +199,10 @@ const ready=v=>{const w=VO(v.id);let k=0;while(k<v.lines.length&&full(v,w[k]))k+
 
 // ---- One looping file. English, Korean, slowly, English, time to say it; after every five sentences the Korean only, time to say the English
 // from memory, then the English. Listening only: no waiting, and the five once more in English.
-const WHAT=['영어','한국어 뜻','천천히','한 번 더','이제 말해 보세요','한국어 뜻','영어로 떠올려 말해 보세요','정답'];
+const WHAT=['영어','한국어 뜻','천천히','한 번 더','이제 말해 보세요']; // played in the order 1 0 2 3 4
 function build(v){const w=VO(v.id),n=ready(v),parts=[],marks=[];let f=0;const hush=s=>{let k=Math.round(s*1000/MS);f+=k;for(;k>0;k-=250)parts.push(still.subarray(0,Math.min(k,250)*FR))},add=(b,i,what)=>{marks.push([f*MS/1000,i,what]);parts.push(b);f+=b.length/FR},sec=b=>b.length/FR*MS/1000,say=(s,i,what)=>{marks.push([f*MS/1000,i,what]);hush(s)};
-  const one=k=>{const x=w[k];if(x.skip)return;if(x.raw){add(x.raw,k,0);hush(1.2);return}add(x.e,k,0);hush(.4);if(x.k){add(x.k,k,1);hush(.4)}add(x.w,k,2);hush(.5);add(x.e,k,3);if(set.hush)hush(.8);else say(sec(x.e)*1.25+1,k,4)};
-  const again=k=>{const x=w[k];if(!x.e)return;if(set.hush||!x.k){add(x.e,k,3);hush(.6);return}add(x.k,k,5);say(sec(x.e)*1.5+1.4,k,6);add(x.e,k,7);hush(.9)};
-  hush(.2);for(let g=0;g<n;g+=GROUP){const z=Math.min(n,g+GROUP);for(let k=g;k<z;k++)one(k);hush(.5);for(let k=g;k<z;k++)again(k);hush(.8)}
+  const one=k=>{const x=w[k];if(x.skip)return;if(x.raw){add(x.raw,k,0);hush(1.2);return}if(x.k){add(x.k,k,1);hush(.4)}add(x.e,k,0);hush(.5);add(x.w,k,2);hush(.5);add(x.e,k,3);if(set.hush)hush(.8);else say(sec(x.e)*1.25+1,k,4)};
+  hush(.2);for(let k=0;k<n;k++)one(k);hush(.4);
   return{blob:new Blob(parts,{type:'audio/mpeg'}),marks,len:f*MS/1000,n}}
 const au=new Audio();au.loop=true;au.preload='auto';au.setAttribute('playsinline','');au.hidden=true;document.body.append(au);
 let T=null,want=false,tries=0,left=null;
@@ -223,7 +222,7 @@ function hop(d){const m=mark();if(!m)return;const t=au.currentTime,first=T.marks
 function grow(){if(!V||yt.on||!ready(V))return;if(!T){if(want)start(i)}else if(T.id===V.id&&ready(V)>T.n)T.more=true}
 let shown=-1;const card=()=>{const m=navigator.mediaSession,l=T&&V?.lines[mark()?.[1]??i];if(!m||!V)return;try{m.metadata=new MediaMetadata({title:l?l.en:'첫 문장을 준비하고 있습니다',artist:l?l.ko:'준비되면 바로 나옵니다',album:V.title||'쉐도잉'})}catch{}
   for(const[k,f]of[['play',()=>{want=true;au.play().catch(()=>{})}],['pause',()=>{want=false;au.pause()}],['nexttrack',()=>hop(1)],['previoustrack',()=>hop(-1)]])try{m.setActionHandler(k,f)}catch{}};
-au.addEventListener('timeupdate',()=>{if(!T||!V)return;const m=mark();if(T.more&&(document.hidden?au.currentTime>T.len-1.4:m[2]===4||m[2]===6||set.hush&&m[2]===0))return document.hidden?swap(T.n):swap(m[1],m[2]);
+au.addEventListener('timeupdate',()=>{if(!T||!V)return;const m=mark();if(T.more&&(document.hidden?au.currentTime>T.len-1.4:m[2]===4||set.hush&&m[2]<2))return document.hidden?swap(T.n):swap(m[1],m[2]);
   if(m[1]!==shown){shown=i=m[1];card();list=list.map(x=>x.id===V.id?{...x,i}:x);put('list',list);tries=0;if(!V.done&&!J(V.id).a&&!J(V.id).err&&V.next>=V.cap&&i>V.lines.length-30){V.cap+=CAP;study(V)}}if(!document.hidden)paint()});
 for(const e of['play','pause','stalled','error','ended','waiting'])au.addEventListener(e,()=>{note('AUDIO',e,au.currentTime.toFixed(1),document.hidden?'hidden':'');if(!document.hidden)paint()});
 // If the phone, not the person, stops the sound: ask again
@@ -253,7 +252,7 @@ const ytStop=()=>{tok++;yt.on=false;light(false);try{P?.pauseVideo?.()}catch{}};
 async function original(at=i){halt();T=null;const v=V,my=++tok;yt.on=true;i=at;light(true);yt.cue='원본 영상을 준비하고 있습니다.';paint();au.loop=false;au.src=URL.createObjectURL(new Blob([still.subarray(0,FR*4)],{type:'audio/mpeg'}));au.play().catch(()=>{});
   if(P&&$('stage').classList.contains('low'))video(false),yt.on=true,tok=my;if(!await player(v.id,v.lines[i].s,false)){yt.on=false;toast('유튜브 재생기를 불러오지 못했습니다.');return paint()}scrollTo(0,0);
   const ko=async k=>{const x=VO(v.id)[k];if(!x?.k)return nap(1800);const u=URL.createObjectURL(new Blob([x.k],{type:'audio/mpeg'}));au.loop=false;au.src=u;au.playbackRate=1;try{await au.play();await new Promise(r=>{const q=setTimeout(r,x.k.length/FR*MS+900);au.onended=()=>{clearTimeout(q);r()}})}catch{await nap(1500)}URL.revokeObjectURL(u)};
-  while(my===tok&&V===v){const l=v.lines[i];keep(v);const say=(t)=>{yt.cue=t;paint()};say(WHAT[0]);if(!await clip(l,my))return;say(WHAT[1]);await ko(i);if(my!==tok)return;say(WHAT[2]);if(!await clip(l,my,.75))return;await nap(300);if(my!==tok)return;say(WHAT[3]);if(!await clip(l,my))return;
+  while(my===tok&&V===v){const l=v.lines[i];keep(v);const say=(t)=>{yt.cue=t;paint()};say(WHAT[1]);await ko(i);if(my!==tok)return;say(WHAT[0]);if(!await clip(l,my))return;await nap(300);if(my!==tok)return;say(WHAT[2]);if(!await clip(l,my,.75))return;await nap(300);if(my!==tok)return;say(WHAT[3]);if(!await clip(l,my))return;
     if(!set.hush){say(WHAT[4]);await nap((l.e-l.s)*1250+1000)}else await nap(700);if(my!==tok)return;i=(i+1)%v.lines.length}}
 
 // ---- Screens
