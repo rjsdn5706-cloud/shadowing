@@ -11,3 +11,7 @@
 - 서버와 빌드 과정이 없습니다. `index.html`을 웹 주소로 열면 됩니다.
 
 `lame.js`는 [@breezystack/lamejs](https://www.npmjs.com/package/@breezystack/lamejs) 1.2.7을 고치지 않고 담은 것입니다(LGPL-3.0, [LAME](https://lame.sourceforge.io) 기반).
+
+## 경찰 영문 타자 연습
+
+`typing.html`은 뉴질랜드 경찰 타자 시험(10분 베껴 쓰기, 최소 25 WPM)을 준비하는 별도 페이지입니다. 경찰 업무 지문 12개를 치는 동안 속도와 정확도를 보여 주고, 기록은 그 브라우저에 저장합니다.
