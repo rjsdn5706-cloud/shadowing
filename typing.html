@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8">
+<title>경찰 영문 타자 연습</title>
+<meta name="claude:search" content="Korean-language typing trainer for the New Zealand Police recruit typing test. The person copies English passages about frontline police work while words per minute, accuracy and time update live against a 25 WPM line, with a 10-minute mock test, missed-word drills, Korean translations and a progress chart. Blue and yellow chequered look. Also: typing test, WPM test, 타자 연습, 타수 측정.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans+KR:wght@400;600;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0c1522);--ink:light-dark(#10203a,#eaf1fb);--soft:light-dark(#55647c,#a5b4ca);--line:light-dark(#cfd9e8,#2c3d57);--band:light-dark(#0b57b0,#0a3b7d);--paper:light-dark(#fff,#101c2e);--tint:light-dark(#e9f1fc,#16273f);--blue:light-dark(#0b57b0,#78b1ff);--yellow:#ffe14a;--bad:light-dark(#c01733,#ff93a3);--badbg:light-dark(#ffe3e7,#4b1a26)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "IBM Plex Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif;overflow-x:clip;word-break:keep-all;overflow-wrap:anywhere}
+.in{max-width:1080px;margin:0 auto;padding:0 max(16px,3vw)}
+h1{font-size:clamp(28px,5vw,40px);line-height:1.1;margin:0}h2{font-size:26px;line-height:1.2;margin:0 0 6px}h3{font-size:17px;margin:0 0 6px}p{margin:0}
+.soft{color:var(--soft)}[hidden]{display:none!important}
+.band{background:var(--band);color:#fff;padding:22px 0 28px}
+.check{height:28px;background:repeating-conic-gradient(var(--yellow) 0 25%,#0b57b0 0 50%) 0 0/56px 28px}
+.top{display:flex;flex-wrap:wrap;gap:12px 24px;justify-content:space-between;align-items:end}
+button{font:inherit;font-weight:600;color:inherit;min-height:44px;padding:8px 16px;border-radius:8px;border:1.5px solid var(--line);background:var(--bg);cursor:pointer}
+button:hover{border-color:var(--blue)}:focus-visible{outline:3px solid var(--yellow);outline-offset:2px}main :focus-visible{outline-color:var(--blue)}
+.go{background:var(--blue);border-color:var(--blue);color:light-dark(#fff,#0c1522)}
+.seg{display:flex;flex-wrap:wrap;gap:6px}.band .seg button{background:none;border-color:#ffffff80;color:#fff;padding:8px 13px}.band .seg button[aria-pressed=true]{background:var(--yellow);border-color:var(--yellow);color:#10203a}
+main .seg button[aria-pressed=true]{background:var(--blue);border-color:var(--blue);color:light-dark(#fff,#0c1522)}
+.nums{display:grid;grid-template-columns:1.7fr 1fr 1fr 1fr;gap:16px;margin:20px 0 12px;align-items:end;font-variant-numeric:tabular-nums}
+.nums b{display:block;font-size:clamp(22px,4.4vw,32px);line-height:1.1}.nums .big{font-size:clamp(46px,10vw,76px);line-height:.95}.nums small{font-size:14px;color:#e2edfc}
+.big i{font-style:normal;font-size:.34em;margin-left:6px}
+.gauge{position:relative;height:14px;border-radius:7px;background:#ffffff38;margin-bottom:34px}.gauge i{position:absolute;inset:0 auto 0 0;width:0;border-radius:7px;background:var(--yellow);transition:width .25s}
+.gauge span{position:absolute;left:41.667%;top:-5px;height:24px;border-left:3px solid #fff}.gauge em{position:absolute;left:41.667%;top:20px;transform:translateX(-50%);font-style:normal;font-size:14px;white-space:nowrap}
+.pad{position:relative;background:var(--paper);color:var(--ink);border-radius:10px;padding:18px 20px}
+.pad .now{display:flex;justify-content:space-between;gap:12px;font-size:14px;color:var(--soft);margin-bottom:8px}
+.win{height:200px;overflow:hidden;position:relative}
+#txt{position:relative;font:400 21px/40px "IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;color:var(--soft);transition:transform .15s;word-break:normal;overflow-wrap:normal}
+#txt .d{color:var(--ink)}#txt .x{color:var(--bad);background:var(--badbg);text-decoration:underline;text-underline-offset:5px}#txt .c{background:var(--yellow);color:#10203a;border-radius:2px}
+#ta{position:absolute;inset:0;width:100%;height:100%;opacity:0;resize:none;border:0;font-size:16px;cursor:text;caret-color:transparent}
+.pad:focus-within{box-shadow:0 0 0 3px var(--yellow)}
+#ko{border-top:1px solid var(--line);margin-top:12px;padding-top:12px;min-height:64px;font-size:17px}
+#warn{background:var(--badbg);color:var(--bad);font-weight:600;border-radius:8px;padding:10px 14px;margin-top:12px}
+.act{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:14px}.act button{background:none;border-color:#ffffff80;color:#fff}.act label{display:flex;align-items:center;gap:8px;min-height:44px;cursor:pointer}.act input{width:20px;height:20px;accent-color:var(--yellow)}.act p{font-size:14px;margin-left:auto}
+section{padding:34px 0;border-bottom:1px solid var(--line)}section:last-child{border:0}
+#res{background:var(--tint);border:0}#res h2{font-size:clamp(28px,5vw,40px);margin-bottom:10px}#res .row{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:22px 36px;margin-top:18px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}.chips span{font:600 16px/1.4 "IBM Plex Mono",monospace;background:var(--paper);border:1px solid var(--line);border-radius:6px;padding:5px 10px}
+#tops{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr));gap:8px;margin:16px 0 22px}#tops button{text-align:left;padding:11px 14px;line-height:1.4}#tops small{display:block;font-weight:400;font-size:14px;opacity:.85}#tops [aria-pressed=true]{background:var(--blue);border-color:var(--blue);color:light-dark(#fff,#0c1522)}
+#voc{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:0 28px;margin:8px 0 0}#voc div{border-top:1px solid var(--line);padding:9px 0}#voc dt{font-weight:600}#voc dd{margin:0;color:var(--soft)}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:10px;list-style:none;margin:14px 0 26px;padding:0}.steps li{border:1.5px solid var(--line);border-radius:8px;padding:12px 14px}.steps li.ok{background:var(--blue);border-color:var(--blue);color:light-dark(#fff,#0c1522)}.steps b{display:block}.steps span{font-size:14px}
+.head{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:center}
+#plot{position:relative;margin-top:12px}#plot svg{display:block;width:100%;height:240px}#plot text{fill:var(--soft);font-size:13px}#tip{position:absolute;top:0;pointer-events:none;background:var(--ink);color:var(--bg);border-radius:6px;padding:6px 10px;font-size:14px;white-space:nowrap}
+.empty{background:var(--tint);border-radius:10px;padding:26px 20px;margin-top:12px}
+summary{cursor:pointer;font-weight:600;padding:12px 0}table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}th,td{text-align:left;padding:7px 8px 7px 0;border-top:1px solid var(--line);font-size:14px}td button{min-height:44px;padding:4px 10px;font-size:14px}
+.facts{padding-left:20px;margin:10px 0 0;max-width:75ch}.facts li{margin-bottom:8px}a{color:var(--blue)}
+@media(max-width:560px){.nums{grid-template-columns:repeat(3,1fr);gap:12px}.nums>div:first-child{grid-column:1/-1}#txt{font-size:18px;line-height:36px}.win{height:180px}.act p{margin:0}.pad{padding:14px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head><body>
+<div class="check" aria-hidden="true"></div>
+<header class="band"><div class="in">
+<div class="top"><h1>경찰 영문 타자 연습</h1><div class="seg" id="modes" role="group" aria-label="연습 방식"></div></div>
+<div class="nums">
+<div><small>타자 속도</small><b class="big"><span id="wpm">0</span><i>WPM</i></b><small>분당 <span id="cpm">0</span>타</small></div>
+<div><small>정확도</small><b id="acc">100%</b></div><div><small id="tl">걸린 시간</small><b id="time">0:00</b></div><div><small>틀린 단어</small><b id="err">0</b></div></div>
+<div class="gauge" aria-hidden="true"><i id="g"></i><span></span><em>시험 기준 25 WPM</em></div>
+<div class="pad"><div class="now"><span id="now"></span><span id="left"></span></div>
+<div class="win"><div id="txt" lang="en" translate="no"></div><textarea id="ta" lang="en" aria-label="위 영어 지문을 그대로 입력하세요" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"></textarea></div>
+<p id="ko"></p><p id="warn" role="alert" hidden>한글로 입력되고 있습니다. 한/영 키를 눌러 영문으로 바꿔 주세요.</p></div>
+<div class="act"><button id="again">처음부터 (Esc)</button><button id="stop" hidden>그만하고 결과 보기</button><label><input type="checkbox" id="showko" checked>해석 보기</label><p>첫 글자를 치면 시간이 시작됩니다.</p></div>
+</div></header>
+<main>
+<section id="res" hidden tabindex="-1"><div class="in" id="resin"></div></section>
+<section><div class="in"><h2>업무별 지문</h2><p class="soft">시간제 연습은 고른 지문에서 시작해 다음 지문으로 이어집니다.</p><div id="tops"></div><h3 id="vt"></h3><dl id="voc"></dl></div></section>
+<section><div class="in"><h2>시험까지 네 단계</h2><ol class="steps" id="steps"></ol>
+<div class="head"><h2>속도 기록</h2><div class="seg" id="filt" role="group" aria-label="기록 고르기"></div></div><p class="soft" id="sum"></p><p class="soft" id="where"></p><div id="plot"></div><details id="log"><summary>기록 표로 보기</summary><div id="rows"></div></details></div></section>
+<section><div class="in"><h2>시험 정보와 계산 방식</h2><ul class="facts">
+<li>뉴질랜드 경찰 채용 안내에 따르면 타자 시험은 키보드가 있는 컴퓨터로 보는 10분 베껴 쓰기이고, 최소 속도는 25 WPM입니다. 정확도 기준은 확인하지 못했습니다. 시험은 바뀔 수 있으니 지원 전에 <a href="https://www.newcops.govt.nz/can-i-be-a-cop/recruitment-process/online-testing">공식 온라인 시험 안내</a>를 다시 확인하세요. (2026년 12월 검색 기준)</li>
+<li>이 페이지의 WPM은 맞게 친 글자만 띄어쓰기까지 세어 5글자를 한 단어로 계산합니다. 틀린 채 넘어간 단어는 속도에서 빠지므로, 실제 시험과 점수가 조금 다를 수 있습니다.</li>
+<li>정확도는 고친 오타까지 포함해, 누른 글자 가운데 맞은 비율입니다.</li>
+<li>지문은 연습용으로 새로 쓴 글이며 실제 시험 지문이나 경찰 문서가 아닙니다. 이름, 주소, 번호는 모두 지어낸 것이고, 법과 절차는 줄여 썼습니다. 뉴질랜드 경찰과 관계없는 개인 연습 페이지입니다.</li></ul></div></section>
+</main>
+<script>
+{
+// Each topic: English title, Korean title, [English sentence, Korean translation] pairs, [term, meaning] pairs. Plain ASCII so every character is on a normal keyboard.
+const T=[
+['Emergency calls','긴급 신고와 출동',[
+['People call 111 when there is an emergency and someone needs help right now.','사람들은 긴급 상황이고 누군가 지금 당장 도움이 필요할 때 111에 전화한다.'],
+['They use 105 to report things that do not need an urgent response.','긴급 대응이 필요 없는 일을 신고할 때는 105를 이용한다.'],
+['The call taker asks where it is happening, what is happening and who is involved.','신고 접수원은 어디서, 무슨 일이 일어나고 있으며, 누가 관련되어 있는지 묻는다.'],
+['The job is then sent over the radio to a patrol that is close by.','그다음 사건은 무전으로 가까이 있는 순찰대에 전달된다.'],
+['On the way, the officers check the address and plan how to approach safely.','가는 길에 경찰관들은 주소를 확인하고 안전하게 접근할 방법을 계획한다.'],
+['When they arrive, they tell the control room and report what they can see.','도착하면 상황실에 알리고 눈에 보이는 것을 보고한다.'],
+['Their first task is to keep everyone safe, including themselves.','첫 번째 임무는 자신을 포함한 모든 사람을 안전하게 지키는 것이다.']],
+[['call taker','신고 접수원'],['urgent response','긴급 대응'],['patrol','순찰대, 순찰차'],['control room','상황실']]],
+['Patrol and prevention','순찰과 범죄 예방',[
+['A large part of the job is preventing crime before it happens.','이 일의 큰 부분은 범죄가 일어나기 전에 막는 것이다.'],
+['Officers patrol on foot and by car in places where problems are likely.','경찰관들은 문제가 생기기 쉬운 곳을 걸어서 또 차로 순찰한다.'],
+['They talk with shop owners, schools, community groups and local iwi.','가게 주인, 학교, 지역 단체, 지역 이위(마오리 부족)와 이야기를 나눈다.'],
+['A friendly conversation today can help solve a serious case tomorrow.','오늘의 친근한 대화가 내일 심각한 사건을 해결하는 데 도움이 될 수 있다.'],
+['If the same address keeps calling for help, officers look for the cause.','같은 주소에서 계속 도움을 요청하면 경찰관들은 그 원인을 찾는다.'],
+['They may work with housing, health or youth services to fix the problem.','문제를 해결하기 위해 주거, 보건 또는 청소년 기관과 협력할 수 있다.'],
+['Good policing depends on the trust and confidence of the community.','좋은 치안 활동은 지역사회의 신뢰와 믿음에 달려 있다.']],
+[['prevent crime','범죄를 예방하다'],['on foot','걸어서'],['community group','지역 단체'],['iwi','이위, 마오리 부족'],['trust and confidence','신뢰와 믿음']]],
+['Family harm','가정 내 폭력 대응',[
+['Family harm is one of the most common and most serious jobs police attend.','가정 내 폭력은 경찰이 출동하는 가장 흔하고 가장 심각한 사건 중 하나이다.'],
+['Officers separate the people involved and speak to each person alone.','경찰관들은 관련자들을 떼어 놓고 한 사람씩 따로 이야기한다.'],
+['They check on any children in the house and look for injuries or damage.','집 안에 있는 아이들의 상태를 확인하고 부상이나 파손이 있는지 살핀다.'],
+['They assess the risk and make a safety plan for the next few days.','위험을 평가하고 앞으로 며칠간의 안전 계획을 세운다.'],
+['A Police Safety Order can require a person to leave the home for up to ten days.','경찰 안전 명령은 어떤 사람에게 최대 10일 동안 집을 떠나도록 요구할 수 있다.'],
+['The person at risk does not have to agree before the order is made.','명령을 내리기 전에 위험에 처한 사람이 동의해야 하는 것은 아니다.'],
+['Everything that was seen, heard and done must be recorded clearly.','보고, 듣고, 조치한 모든 것은 명확하게 기록되어야 한다.']],
+[['family harm','가정 내 폭력·피해'],['assess the risk','위험을 평가하다'],['safety plan','안전 계획'],['Police Safety Order','경찰 안전 명령(PSO)'],['person at risk','위험에 처한 사람']]],
+['Road policing','교통 단속과 음주 측정',[
+['Police stop vehicles to check drivers and to make the roads safer.','경찰은 운전자를 확인하고 도로를 더 안전하게 만들기 위해 차량을 세운다.'],
+['The officer asks for a driver licence and checks the registration of the car.','경찰관은 운전면허증을 요구하고 차량의 등록 상태를 확인한다.'],
+['At a checkpoint, a driver may first be asked to speak into a testing device.','검문소에서 운전자는 먼저 측정기에 대고 말하라는 요청을 받을 수 있다.'],
+['If alcohol is detected, the driver must take a breath screening test.','알코올이 감지되면 운전자는 음주 선별 검사를 받아야 한다.'],
+['A driver who does not pass may then need to take an evidential test.','통과하지 못한 운전자는 이어서 증거용 측정을 받아야 할 수 있다.'],
+['There is no safe amount of alcohol for a driver under the age of twenty.','20세 미만 운전자에게 안전한 알코올 양은 없다.'],
+['Speed, alcohol, distraction and not wearing a seat belt all cost lives.','과속, 음주, 부주의, 안전띠 미착용은 모두 목숨을 앗아 간다.']],
+[['driver licence','운전면허증(뉴질랜드식 철자)'],['registration','차량 등록'],['checkpoint','검문소'],['breath screening test','음주 선별 검사'],['evidential test','증거용 측정']]],
+['Arrest and rights','체포와 권리 고지',[
+['An officer must have a lawful reason before arresting anyone.','경찰관은 누구를 체포하든 그 전에 합법적인 이유가 있어야 한다.'],
+['The person must be told why they have been arrested.','그 사람에게 체포된 이유를 알려 주어야 한다.'],
+['They have the right to remain silent and do not have to make a statement.','그들은 침묵할 권리가 있으며 진술을 할 필요가 없다.'],
+['They have the right to speak with a lawyer without delay and in private.','그들은 지체 없이, 비공개로 변호사와 이야기할 권리가 있다.'],
+['Anything they say will be recorded and may be given in evidence.','그들이 말하는 모든 것은 기록되며 증거로 제출될 수 있다.'],
+['The officer checks that the person understands and offers an interpreter if needed.','경찰관은 그 사람이 이해했는지 확인하고 필요하면 통역사를 제공한다.'],
+['Any force used must be reasonable, and it must be reported afterwards.','사용한 모든 물리력은 합당해야 하며, 이후에 보고해야 한다.']],
+[['lawful reason','합법적인 이유'],['remain silent','침묵하다, 묵비권을 행사하다'],['lawyer','변호사'],['evidence','증거'],['interpreter','통역사'],['reasonable force','합당한 물리력']]],
+['Taking a statement','진술 받기와 수첩 기록',[
+['A good statement tells the story in the words of the witness.','좋은 진술서는 목격자의 말로 이야기를 전한다.'],
+['The officer begins with open questions and listens without interrupting.','경찰관은 열린 질문으로 시작하고 끼어들지 않고 듣는다.'],
+['What happened next? Where were you standing? What did he say to you?','그다음에 무슨 일이 있었나요? 어디에 서 있었나요? 그가 당신에게 뭐라고 말했나요?'],
+['Times, places, clothing and exact words are written down carefully.','시간, 장소, 옷차림, 정확히 한 말을 꼼꼼하게 적는다.'],
+['Notes should be made at the time or as soon as possible afterwards.','메모는 그 당시에, 또는 그 후 가능한 한 빨리 작성해야 한다.'],
+['The witness reads the statement, corrects any mistakes and signs it.','목격자는 진술서를 읽고, 틀린 곳을 바로잡고, 서명한다.'],
+['Clear typing matters because other people will rely on every word.','다른 사람들이 모든 단어에 의존할 것이므로 정확한 타자가 중요하다.']],
+[['statement','진술, 진술서'],['witness','목격자, 증인'],['open question','열린 질문'],['interrupt','말을 끊다'],['rely on','~에 의존하다']]],
+['Burglary investigation','절도 현장 조사',[
+['The victim came home at 5:40 pm and found the back door open.','피해자는 오후 5시 40분에 집에 와서 뒷문이 열려 있는 것을 발견했다.'],
+['Officers check that nobody is still inside before they enter the house.','경찰관들은 집에 들어가기 전에 안에 아직 아무도 없는지 확인한다.'],
+['They protect the scene so that fingerprints and other evidence are not lost.','지문과 다른 증거가 사라지지 않도록 현장을 보존한다.'],
+['Photographs are taken of the broken window, the drawers and the footprints.','깨진 창문, 서랍, 발자국의 사진을 찍는다.'],
+['The victim makes a list of stolen items, with serial numbers if possible.','피해자는 도난당한 물건의 목록을 만들고, 가능하면 일련번호도 적는다.'],
+['Neighbours are asked whether they saw or heard anything unusual.','이웃들에게 평소와 다른 것을 보거나 들었는지 묻는다.'],
+['Security camera footage may show who was in the street that afternoon.','보안 카메라 영상은 그날 오후 거리에 누가 있었는지 보여 줄 수 있다.']],
+[['burglary','주거 침입 절도'],['protect the scene','현장을 보존하다'],['fingerprint','지문'],['serial number','일련번호'],['footage','영상']]],
+['Serious crash','교통사고 현장',[
+['Two cars have crashed on a wet highway and one driver is trapped.','젖은 고속도로에서 차 두 대가 충돌했고 운전자 한 명이 갇혀 있다.'],
+['The first patrol parks safely and turns on its warning lights.','첫 번째 순찰대는 안전하게 주차하고 경광등을 켠다.'],
+['One officer gives first aid while the other slows the traffic.','한 경찰관은 응급 처치를 하고 다른 경찰관은 차량 속도를 늦춘다.'],
+['They ask for an ambulance, the fire service and a tow truck.','그들은 구급차, 소방대, 견인차를 요청한다.'],
+['The road is closed and drivers are sent along another route.','도로는 폐쇄되고 운전자들은 다른 길로 보내진다.'],
+['Officers measure the scene and mark the position of each vehicle.','경찰관들은 현장을 측정하고 각 차량의 위치를 표시한다.'],
+['Later, someone may have to give a family very sad news in person.','나중에 누군가는 한 가족에게 매우 슬픈 소식을 직접 전해야 할 수도 있다.']],
+[['trapped','갇힌'],['first aid','응급 처치'],['tow truck','견인차'],['route','경로, 길'],['in person','직접 만나서']]],
+['Missing person','실종자 수색',[
+['A daughter reports that her father, who has dementia, has not come home.','한 딸이 치매가 있는 아버지가 집에 돌아오지 않았다고 신고한다.'],
+['He is 78 years old, has short grey hair and was wearing a blue jacket.','그는 78세이고, 짧은 회색 머리이며, 파란색 재킷을 입고 있었다.'],
+['Officers ask about his health, his phone and the places he likes to visit.','경찰관들은 그의 건강, 전화기, 그가 즐겨 가는 장소에 대해 묻는다.'],
+['They search the house and garden first, because people are often found nearby.','사람들이 가까운 곳에서 발견되는 경우가 많으므로 집과 정원을 먼저 수색한다.'],
+['The risk is high because the night will be cold and he needs medicine.','밤이 추울 것이고 그에게 약이 필요하므로 위험도가 높다.'],
+['Volunteers and a search dog join the team near the river.','자원봉사자들과 수색견이 강 근처에서 팀에 합류한다.'],
+['He is found safe at a bus stop just after midnight.','그는 자정 직후 버스 정류장에서 무사히 발견된다.']],
+[['missing person','실종자'],['dementia','치매'],['search','수색하다'],['volunteer','자원봉사자'],['nearby','가까이에']]],
+['People in distress','위기에 놓인 사람 돕기',[
+['Many calls are about people who need help, not people who break the law.','많은 신고는 법을 어기는 사람이 아니라 도움이 필요한 사람에 관한 것이다.'],
+['An officer speaks slowly, stays calm and gives the person some space.','경찰관은 천천히 말하고, 침착함을 유지하며, 그 사람에게 공간을 준다.'],
+['My name is Sam. I am here to help you. Can you tell me what is going on?','제 이름은 샘입니다. 당신을 도우러 왔어요. 무슨 일인지 말해 줄 수 있나요?'],
+['Listening is often more useful than giving orders.','듣는 것이 명령을 내리는 것보다 더 도움이 될 때가 많다.'],
+['The officer looks for signs of injury, alcohol, drugs or illness.','경찰관은 부상, 술, 약물 또는 질병의 징후를 살핀다.'],
+['Health staff are called when the person needs medical care.','그 사람에게 의료적 치료가 필요하면 의료진을 부른다.'],
+['Patience and respect can stop a tense situation from getting worse.','인내심과 존중은 긴장된 상황이 더 나빠지는 것을 막을 수 있다.']],
+[['in distress','곤경에 처한, 괴로워하는'],['stay calm','침착함을 유지하다'],['sign of injury','부상의 징후'],['tense situation','긴장된 상황']]],
+['Victims and court','피해자 지원과 재판',[
+['Victims should be treated with respect and told what will happen next.','피해자는 존중받아야 하며 다음에 어떤 일이 있을지 안내받아야 한다.'],
+['The officer explains the process and gives a file number and a contact name.','경찰관은 절차를 설명하고 사건 번호와 담당자 이름을 알려 준다.'],
+['Support services can help with safety, advice and practical needs.','지원 기관은 안전, 조언, 실질적인 필요에 도움을 줄 수 있다.'],
+['Before court, the officer prepares a file with statements, photographs and exhibits.','재판 전에 경찰관은 진술서, 사진, 증거물이 담긴 파일을 준비한다.'],
+['In court, the officer tells the truth and explains only what they know.','법정에서 경찰관은 진실을 말하고 자신이 아는 것만 설명한다.'],
+['A lawyer may ask difficult questions about the notes and the times.','변호사는 메모와 시간에 관해 어려운 질문을 할 수 있다.'],
+['An accurate report makes those questions much easier to answer.','정확한 보고서는 그런 질문에 훨씬 더 쉽게 답할 수 있게 해 준다.']],
+[['victim','피해자'],['file number','사건 번호'],['exhibit','(법정에 내는) 증거물'],['court','법정, 재판'],['accurate','정확한']]],
+['Incident report','사건 보고서와 숫자 입력',[
+['At 2115 hours on Friday 14 March, I was on duty with Constable Taylor.','3월 14일 금요일 21시 15분에 나는 테일러 순경과 근무 중이었다.'],
+['We were sent to 27 Harbour Street after a report of a fight outside a bar.','우리는 술집 밖에서 싸움이 났다는 신고를 받고 하버 스트리트 27번지로 보내졌다.'],
+['On arrival, I saw two men shouting beside a white van, plate ABC123.','도착했을 때 나는 번호판 ABC123인 흰색 밴 옆에서 두 남자가 소리치는 것을 보았다.'],
+['The first man was about 30 years old, 180 cm tall, with a cut above his left eye.','첫 번째 남자는 약 30세, 키 180cm였고, 왼쪽 눈 위에 베인 상처가 있었다.'],
+['He said, "I was hit with a bottle, but I do not know why."','그는 "병으로 맞았는데 왜 그랬는지 모르겠어요"라고 말했다.'],
+['I called an ambulance at 2122 hours and spoke to four witnesses.','나는 21시 22분에 구급차를 부르고 목격자 네 명과 이야기했다.'],
+['The bottle was placed in a bag and labelled as exhibit 1.','그 병은 봉투에 담겨 증거물 1번으로 표시되었다.']],
+[['on duty','근무 중인'],['on arrival','도착했을 때'],['plate','차량 번호판'],['2115 hours','21시 15분(24시간 표기)'],['labelled','표시된(뉴질랜드식 철자)']]]
+];
+const M=[['one','지문 하나',0],['1','1분',60],['3','3분',180],['10','10분 모의시험',600]];
+const PASS=25,$=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const store={get(k,d){try{return JSON.parse(localStorage.getItem('nzp-'+k))??d}catch{return d}},set(k,v){try{localStorage.setItem('nzp-'+k,JSON.stringify(v))}catch{}}};
+const clean=a=>(Array.isArray(a)?a:[]).filter(r=>r&&isFinite(r.t)&&isFinite(r.wpm)&&isFinite(r.acc));
+const name=k=>T.find(t=>t[0]===k)?.[1]||'지문',mname=m=>M.find(x=>x[0]===m)?.[1]||'연습';
+const clock=s=>Math.floor(s/60)+':'+String(Math.floor(s%60)).padStart(2,'0');
+const ta=$('ta'),txt=$('txt');
+let mode=M.some(m=>m[0]===store.get('mode'))?store.get('mode'):'one',topic=T[store.get('topic')]?store.get('topic'):0,drill=null;
+let hist=clean(store.get('hist',[])),filt='all',linked=false,sync=null;
+// Times of records deleted here whose deletion the account has not confirmed yet.
+let gone=new Set(store.get('gone',[]));
+let words,spans,sent,typed,tw,cur,t0,done,timer,keys,miss,weak,secs;
+
+// --- typing ---
+function load(){
+  clearInterval(timer);words=[];sent=[];typed='';tw=[''];cur=0;t0=0;done=false;keys=miss=0;weak={};secs=drill?0:M.find(m=>m[0]===mode)[2];
+  const add=(en,ko,k)=>{const o={ko,k};for(const w of en.split(' ')){words.push(w);sent.push(o)}};
+  if(drill)for(const w of drill)add(w+' '+w+' '+w,'틀린 단어를 세 번씩 정확하게 치세요.','틀린 단어 연습');
+  else for(let i=0;i<(secs?T.length*2:1);i++){const t=T[(topic+i)%T.length];for(const [e,k] of t[2])add(e,k,t[1])}
+  txt.innerHTML=words.map(w=>`<span>${esc(w)}</span> `).join('');spans=txt.children;
+  ta.value='';ta.disabled=false;txt.style.transform='';$('warn').hidden=true;$('stop').hidden=true;
+  draw(0);show();choices();
+}
+function draw(i){
+  const w=words[i],t=tw[i],s=spans[i];if(!s)return;
+  if(t===undefined||(i<cur&&t===w)){s.textContent=w;s.className=i<cur?'d':'';return}
+  s.className='';let h='';
+  for(let j=0;j<Math.max(w.length,t.length+(i===cur?1:0));j++){
+    const c=j<w.length?w[j]:j<t.length?t[j]:'\u00a0';
+    h+=`<span class="${j<t.length?(t[j]===w[j]?'d':'x'):i===cur?(j===t.length?'c':''):'x'}">${esc(c)}</span>`}
+  s.innerHTML=h;
+}
+const spent=()=>t0?Math.min((performance.now()-t0)/1000,secs||1e9):0;
+function score(){
+  let good=0,bad=0;
+  for(let i=0;i<tw.length&&i<words.length;i++){const w=words[i],t=tw[i];
+    if(i<cur){if(t===w)good+=w.length+1;else bad++}
+    else{let j=0;while(j<t.length&&t[j]===w[j])j++;good+=j}}
+  const s=spent();return{good,bad,s,wpm:s>=1?good/5/(s/60):0,acc:keys?(keys-miss)/keys*100:100};
+}
+function show(){
+  const r=score(),live=r.s<2&&!done?0:r.wpm;
+  $('wpm').textContent=Math.floor(live);$('cpm').textContent=Math.floor(live*5);$('acc').textContent=Math.floor(r.acc)+'%';$('err').textContent=r.bad;
+  $('tl').textContent=secs?'남은 시간':'걸린 시간';$('time').textContent=clock(secs?Math.ceil(secs-r.s):r.s);$('g').style.width=Math.min(100,live/60*100)+'%';
+  const o=sent[Math.min(cur,sent.length-1)];if($('ko').textContent!==o.ko)$('ko').textContent=o.ko;$('now').textContent=o.k;
+  $('left').textContent=secs?'':`${Math.min(cur,words.length)} / ${words.length}단어`;
+  const s=spans[Math.min(cur,words.length-1)],lh=parseFloat(getComputedStyle(txt).lineHeight),line=Math.round((s.offsetTop)/lh);
+  txt.style.transform=line>1?`translateY(${-(line-1)*lh}px)`:'';
+}
+function input(){
+  if(done)return;
+  let v=ta.value;
+  if(/[\u1100-\u11ff\u3130-\u318f\uac00-\ud7a3]/.test(v)){$('warn').hidden=false;ta.value=typed;ta.blur();ta.focus({preventScroll:true});return}
+  v=v.replace(/\s/g,' ').replace(/[\u2018\u2019]/g,"'").replace(/[\u201c\u201d]/g,'"').replace(/ {2,}/g,' ').replace(/^ /,'');
+  let p=0;while(p<v.length&&v[p]===typed[p])p++;
+  if(v.length>p){$('warn').hidden=true;if(!t0){t0=performance.now();timer=setInterval(tick,200);$('stop').hidden=false;$('res').hidden=true}}
+  for(let i=p;i<v.length;i++){
+    const b=v.slice(0,i).split(' '),w=words[b.length-1];if(!w)break;
+    const at=b[b.length-1].length,want=at<w.length?w[at]:' ';keys++;
+    if(v[i]!==want){miss++;const k=want===' '?'띄어쓰기':want;weak[k]=(weak[k]||0)+1}}
+  const from=cur;typed=v;tw=v.split(' ');const over=tw.length-1;
+  if(tw[over].length>(words[over]?.length||0)+8&&over<words.length){tw[over]=tw[over].slice(0,words[over].length+8);typed=tw.join(' ')}
+  if(ta.value!==typed)ta.value=typed;
+  cur=Math.min(over,words.length);
+  for(let i=Math.min(from,cur);i<=Math.max(from,cur);i++)draw(i);
+  show();
+  if(cur>=words.length)finish(true);
+  else if(cur===words.length-1&&tw[cur]===words[cur]){cur=words.length;finish(true)}
+}
+function tick(){if(secs&&spent()>=secs)finish(true);else show()}
+function finish(full){
+  if(done)return;const r=score();done=true;clearInterval(timer);ta.disabled=true;$('stop').hidden=true;
+  const bad=[...new Set(words.slice(0,cur).filter((w,i)=>tw[i]!==undefined&&tw[i]!==w).map(w=>w.replace(/^["']+|[.,?"']+$/g,'')))].filter(Boolean);
+  show();$('wpm').textContent=Math.floor(r.wpm);$('cpm').textContent=Math.floor(r.wpm*5);$('time').textContent=clock(secs&&full?0:secs?secs-r.s:r.s);
+  if(full&&!drill){const e={t:Date.now(),wpm:+r.wpm.toFixed(1),acc:+r.acc.toFixed(1),m:mode,k:T[topic][0],s:Math.round(r.s)};hist.push(e);keep();sync?.();past()}
+  result(r,bad,full);
+}
+function result(r,bad,full){
+  const w=r.wpm.toFixed(1),ok=+w>=PASS,ks=Object.entries(weak).sort((a,b)=>b[1]-a[1]).slice(0,6);
+  const tip=r.acc<95?'지금은 속도보다 정확도가 먼저입니다. 조금 천천히, 정확도 95%를 목표로 쳐 보세요.':!ok?'정확도는 좋습니다. 같은 지문을 한두 번 더 치며 속도를 올려 보세요.':mode==='10'&&full&&!drill?'실제 시험과 같은 10분 동안 기준을 넘겼습니다. 여유를 두려면 35 WPM을 목표로 하세요.':'기준을 넘겼습니다. 10분 모의시험에서도 이 속도가 유지되는지 확인해 보세요.';
+  $('resin').innerHTML=`<h2>${w} WPM, ${ok?'기준 25를 넘었습니다':'기준까지 '+(PASS-w).toFixed(1)+' 남았습니다'}</h2><p>분당 ${Math.floor(r.wpm*5)}타 · 정확도 ${r.acc.toFixed(1)}% · ${clock(r.s)} 동안 입력${full&&!drill?'':' · 기록에는 넣지 않았습니다'}</p><p style="margin-top:8px">${tip}</p>
+  <div class="cols"><div><h3>틀린 단어</h3>${bad.length?`<div class="chips" lang="en">${bad.slice(0,24).map(b=>`<span>${esc(b)}</span>`).join('')}</div>`:'<p>틀린 채 넘어간 단어가 없습니다.</p>'}</div><div><h3>자주 틀린 글자</h3>${ks.length?`<div class="chips">${ks.map(([k,n])=>`<span>${esc(k)} ${n}번</span>`).join('')}</div>`:'<p>오타가 없었습니다.</p>'}</div></div>
+  <div class="row">${bad.length?'<button class="go" id="rd">틀린 단어만 연습</button>':''}<button id="ra">다시 치기</button><button id="rn">다음 지문</button></div>`;
+  $('res').hidden=false;
+  if(bad.length)$('rd').onclick=()=>{drill=bad.slice(0,12);start()};
+  $('ra').onclick=()=>start();$('rn').onclick=()=>{drill=null;topic=(topic+1)%T.length;store.set('topic',topic);start()};
+  $('res').focus({preventScroll:true});$('res').scrollIntoView({block:'nearest',behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});
+}
+function start(){load();$('res').hidden=true;scrollTo({top:0});ta.focus({preventScroll:true})}
+
+// --- choices ---
+function choices(){
+  $('modes').innerHTML=M.map(m=>`<button data-m="${m[0]}" aria-pressed="${!drill&&m[0]===mode}">${m[1]}</button>`).join('');
+  $('tops').innerHTML=T.map((t,i)=>{const b=hist.filter(h=>h.k===t[0]&&h.m==='one').map(h=>h.wpm);return `<button data-t="${i}" aria-pressed="${!drill&&i===topic}">${t[1]}<small>${b.length?'최고 '+Math.max(...b).toFixed(1)+' WPM':t[0]}</small></button>`}).join('');
+  $('vt').textContent=T[topic][1]+' 용어';$('voc').innerHTML=T[topic][3].map(([a,b])=>`<div><dt lang="en">${a}</dt><dd>${b}</dd></div>`).join('');
+}
+$('modes').onclick=e=>{const b=e.target.closest('button');if(b){drill=null;mode=b.dataset.m;store.set('mode',mode);start()}};
+$('tops').onclick=e=>{const b=e.target.closest('button');if(b){drill=null;topic=+b.dataset.t;store.set('topic',topic);start()}};
+$('again').onclick=start;$('stop').onclick=()=>finish(false);
+$('showko').checked=store.get('ko',true);$('ko').hidden=!$('showko').checked;
+$('showko').onchange=e=>{store.set('ko',e.target.checked);$('ko').hidden=!e.target.checked;if(!done)ta.focus({preventScroll:true})};
+ta.addEventListener('input',input);for(const x of['paste','drop'])ta.addEventListener(x,e=>e.preventDefault());
+const end=()=>{const n=ta.value.length;if(ta.selectionStart!==n||ta.selectionEnd!==n)ta.setSelectionRange(n,n)};
+for(const x of['click','focus','keyup'])ta.addEventListener(x,end);
+ta.addEventListener('keydown',e=>{if(/^(Arrow|Home|End|Page)/.test(e.key)||((e.ctrlKey||e.metaKey)&&/^[az]$/i.test(e.key)))e.preventDefault()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){e.preventDefault();start()}else if(!done&&e.target===document.body&&e.key.length===1&&e.key!==' '&&!e.ctrlKey&&!e.metaKey&&!e.altKey)ta.focus({preventScroll:true})});
+
+// --- history ---
+const keep=()=>{store.set('hist',hist);where()};
+function where(){
+  const n=hist.filter(h=>!h.ok).length;
+  $('where').textContent=!hist.length?'':!linked?'기록은 이 브라우저에 저장됩니다.':n?`기록 ${n}개는 아직 계정에 저장되지 않아 이 브라우저에만 있습니다.`:'기록이 모두 계정에 저장되어 있습니다.';
+}
+function past(){
+  hist.sort((a,b)=>a.t-b.t);
+  const any=f=>hist.some(f),S=[['지문 하나를 정확하게','정확도 95% 이상',h=>h.m==='one'&&h.acc>=95],['3분 동안 25 WPM','짧은 시간부터 기준 넘기',h=>h.m==='3'&&h.wpm>=25],['10분 동안 25 WPM','실제 시험과 같은 조건',h=>h.m==='10'&&h.wpm>=25],['10분 동안 35 WPM','긴장해도 남는 여유',h=>h.m==='10'&&h.wpm>=35]];
+  $('steps').innerHTML=S.map(s=>{const k=any(s[2]);return `<li class="${k?'ok':''}"><b>${s[0]}</b><span>${s[1]} · ${k?'✓ 달성':'아직'}</span></li>`}).join('');
+  $('filt').innerHTML=[['all','전체'],['10','10분만']].map(f=>`<button data-f="${f[0]}" aria-pressed="${f[0]===filt}">${f[1]}</button>`).join('');
+  const L=hist.filter(h=>filt==='all'||h.m===filt),min=Math.round(L.reduce((a,h)=>a+(+h.s||0),0)/60);
+  $('sum').textContent=L.length?`${L.length}번 연습 · 모두 ${min}분 · 최고 ${Math.max(...L.map(h=>h.wpm)).toFixed(1)} WPM`:'';
+  $('log').hidden=!L.length;
+  $('rows').innerHTML='<table><thead><tr><th>날짜</th><th>연습</th><th>WPM</th><th>정확도</th><th></th></tr></thead><tbody>'+L.slice(-30).reverse().map(h=>`<tr><td>${new Date(h.t).toLocaleDateString('ko-KR',{year:'2-digit',month:'numeric',day:'numeric'})}</td><td>${h.m==='one'?name(h.k):mname(h.m)}</td><td>${(+h.wpm).toFixed(1)}</td><td>${(+h.acc).toFixed(0)}%</td><td><button data-del="${+h.t}" aria-label="이 기록 지우기">지우기</button></td></tr>`).join('')+'</tbody></table>'+(L.length>30?'<p class="soft">최근 30개만 보여 줍니다.</p>':'');
+  plot(L.slice(-60));where();
+}
+let shown=[],width=0;
+function plot(L){
+  shown=L;const box=$('plot');
+  if(!L.length){box.innerHTML=`<div class="empty"><b>아직 기록이 없습니다.</b><p>${filt==='10'?'10분 모의시험을 끝내면':'지문 하나를 끝내면'} 여기에 속도가 그래프로 쌓입니다.</p></div>`;return}
+  const W=width=Math.max(280,box.clientWidth),H=240,l=34,r=16,t=22,b=28,most=Math.max(...L.map(h=>h.wpm))+5,step=most>80?40:20,top=Math.max(40,Math.ceil(most/step)*step);
+  const x=i=>L.length===1?(l+W-r)/2:l+(W-l-r)*i/(L.length-1),y=v=>t+(H-t-b)*(1-v/top),day=h=>new Date(h.t).toLocaleDateString('ko-KR',{month:'long',day:'numeric'});
+  let g='';for(let v=0;v<=top;v+=step)g+=`<line x1="${l}" x2="${W-r}" y1="${y(v)}" y2="${y(v)}" stroke="var(--line)"/><text x="${l-8}" y="${y(v)+4}" text-anchor="end">${v}</text>`;
+  box.innerHTML=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="연습 순서대로 본 타자 속도. 마지막 기록 ${L.at(-1).wpm} WPM">${g}<line x1="${l}" x2="${W-r}" y1="${y(25)}" y2="${y(25)}" stroke="var(--ink)" stroke-width="1.5" stroke-dasharray="5 4"/><text x="${l+4}" y="${y(25)-6}" style="fill:var(--ink)">기준 25</text><polyline fill="none" stroke="var(--blue)" stroke-width="2" stroke-linejoin="round" points="${L.map((h,i)=>x(i)+','+y(h.wpm)).join(' ')}"/>${L.map((h,i)=>`<circle cx="${x(i)}" cy="${y(h.wpm)}" r="${L.length>30?3:4.5}" fill="var(--blue)" stroke="var(--bg)" stroke-width="2"/>`).join('')}<text x="${L.length===1?x(0):l}" y="${H-6}" text-anchor="${L.length===1?'middle':'start'}">${day(L[0])}</text>${L.length>1?`<text x="${W-r}" y="${H-6}" text-anchor="end">${day(L.at(-1))}</text>`:''}</svg><div id="tip" hidden></div>`;
+  const s=box.firstChild,tip=$('tip');
+  s.onpointermove=s.onpointerdown=e=>{const px=e.clientX-s.getBoundingClientRect().left,i=L.length===1?0:Math.max(0,Math.min(L.length-1,Math.round((px-l)/(W-l-r)*(L.length-1)))),h=L[i];
+    tip.textContent=`${day(h)} · ${mname(h.m)} · ${(+h.wpm).toFixed(1)} WPM · ${(+h.acc).toFixed(0)}%`;tip.hidden=false;tip.style.left=Math.max(0,Math.min(W-tip.offsetWidth,x(i)-tip.offsetWidth/2))+'px';tip.style.top=Math.max(0,y(h.wpm)-48)+'px'};
+  s.onpointerleave=()=>tip.hidden=true;
+}
+$('filt').onclick=e=>{const b=e.target.closest('button');if(b){filt=b.dataset.f;past()}};
+$('rows').onclick=e=>{const b=e.target.closest('[data-del]');if(!b)return;const t=+b.dataset.del;hist=hist.filter(h=>h.t!==t);keep();if(window.claude?.use){gone.add(t);store.set('gone',[...gone]);sync?.()}past();if(!t0||done)choices()};
+// Another tab saved or deleted a record: take its list, so that this tab does not write an old one over it.
+addEventListener('storage',e=>{if(e.key==='nzp-gone')gone=new Set(store.get('gone',[]));if(e.key==='nzp-hist'){hist=clean(store.get('hist',[]));past();if(!t0||done)choices()}});
+load();past();
+const ro=new ResizeObserver(()=>{if(shown.length&&Math.abs($('plot').clientWidth-width)>1)plot(shown);show()});ro.observe($('plot'));
+document.fonts?.ready.then(show);if(matchMedia('(pointer:fine)').matches)ta.focus({preventScroll:true});
+
+// On claude.ai the records are also kept in the viewer's own private storage, so that they follow the account. Elsewhere only this browser keeps them.
+(async()=>{
+  const use=window.claude?.use;if(!use)return;
+  const [db,user]=await Promise.all([use('db'),use('user')]);const id=await user?.id();if(!db||!id)return;
+  const path='data/users/'+id,doc=t=>db.doc(path+'/r'+t);
+  // One call at a time, in order: a delete never overtakes the save of the same record, and nothing is saved while the list is being read.
+  let line=Promise.resolve();const next=f=>line=line.then(f).catch(()=>{});
+  // Sends whatever the account does not have yet, so a failed save or delete is tried again after the next record and at the next visit.
+  sync=()=>next(async()=>{
+    for(const n of [...gone])try{await doc(n).delete();gone.delete(n);store.set('gone',[...gone])}catch{}
+    for(const {t,wpm,acc,m,k,s} of hist.filter(h=>!h.ok)){
+      if(!hist.some(h=>h.t===t))continue;
+      try{await doc(t).set({t,wpm,acc,m,k,s});const h=hist.find(h=>h.t===t);if(h){h.ok=1;keep()}}catch{}}
+  });
+  linked=true;where();
+  next(async()=>{
+    const q=await db.collection(path).get(),part=q.metadata?.fromCache;
+    const far=clean(q.docs.map(d=>({...d.data(),ok:1}))).filter(h=>!gone.has(h.t)),has=new Set(far.map(h=>h.t));
+    // A saved record that the account no longer has was deleted on another device. A cached answer may be incomplete, so it removes nothing.
+    hist=[...far,...hist.filter(h=>!has.has(h.t)&&(part||!h.ok))];keep();past();if(!t0||done)choices();
+  });
+  sync();
+})().catch(()=>{});
+}
+</script></body></html>
