@@ -67,7 +67,7 @@ summary{cursor:pointer;font-weight:600;padding:12px 0}table{width:100%;border-co
 <section id="res" hidden tabindex="-1"><div class="in" id="resin"></div></section>
 <section><div class="in"><h2>업무별 지문</h2><p class="soft">시간제 연습은 고른 지문에서 시작해 다음 지문으로 이어집니다.</p><div id="tops"></div><h3 id="vt"></h3><dl id="voc"></dl></div></section>
 <section><div class="in"><h2>시험까지 네 단계</h2><ol class="steps" id="steps"></ol>
-<div class="head"><h2>속도 기록</h2><div class="seg" id="filt" role="group" aria-label="기록 고르기"></div></div><p class="soft" id="sum"></p><div id="plot"></div><details id="log"><summary>기록 표로 보기</summary><div id="rows"></div></details></div></section>
+<div class="head"><h2>속도 기록</h2><div class="seg" id="filt" role="group" aria-label="기록 고르기"></div></div><p class="soft" id="sum"></p><p class="soft" id="where"></p><div id="plot"></div><details id="log"><summary>기록 표로 보기</summary><div id="rows"></div></details></div></section>
 <section><div class="in"><h2>시험 정보와 계산 방식</h2><ul class="facts">
 <li>뉴질랜드 경찰 채용 안내에 따르면 타자 시험은 키보드가 있는 컴퓨터로 보는 10분 베껴 쓰기이고, 최소 속도는 25 WPM입니다. 정확도 기준은 확인하지 못했습니다. 시험은 바뀔 수 있으니 지원 전에 <a href="https://www.newcops.govt.nz/can-i-be-a-cop/recruitment-process/online-testing">공식 온라인 시험 안내</a>를 다시 확인하세요. (2026년 12월 검색 기준)</li>
 <li>이 페이지의 WPM은 맞게 친 글자만 띄어쓰기까지 세어 5글자를 한 단어로 계산합니다. 틀린 채 넘어간 단어는 속도에서 빠지므로, 실제 시험과 점수가 조금 다를 수 있습니다.</li>
@@ -195,7 +195,9 @@ const name=k=>T.find(t=>t[0]===k)?.[1]||'지문',mname=m=>M.find(x=>x[0]===m)?.[
 const clock=s=>Math.floor(s/60)+':'+String(Math.floor(s%60)).padStart(2,'0');
 const ta=$('ta'),txt=$('txt');
 let mode=M.some(m=>m[0]===store.get('mode'))?store.get('mode'):'one',topic=T[store.get('topic')]?store.get('topic'):0,drill=null;
-let hist=clean(store.get('hist',[])),filt='all',save=null;
+let hist=clean(store.get('hist',[])),filt='all',linked=false,sync=null;
+// Times of records deleted here whose deletion the account has not confirmed yet.
+let gone=new Set(store.get('gone',[]));
 let words,spans,sent,typed,tw,cur,t0,done,timer,keys,miss,weak,secs;
 
 // --- typing ---
@@ -259,7 +261,7 @@ function finish(full){
   if(done)return;const r=score();done=true;clearInterval(timer);ta.disabled=true;$('stop').hidden=true;
   const bad=[...new Set(words.slice(0,cur).filter((w,i)=>tw[i]!==undefined&&tw[i]!==w).map(w=>w.replace(/^["']+|[.,?"']+$/g,'')))].filter(Boolean);
   show();$('wpm').textContent=Math.floor(r.wpm);$('cpm').textContent=Math.floor(r.wpm*5);$('time').textContent=clock(secs&&full?0:secs?secs-r.s:r.s);
-  if(full&&!drill){const e={t:Date.now(),wpm:+r.wpm.toFixed(1),acc:+r.acc.toFixed(1),m:mode,k:T[topic][0],s:Math.round(r.s)};hist.push(e);keep();save?.(e);past()}
+  if(full&&!drill){const e={t:Date.now(),wpm:+r.wpm.toFixed(1),acc:+r.acc.toFixed(1),m:mode,k:T[topic][0],s:Math.round(r.s)};hist.push(e);keep();sync?.();past()}
   result(r,bad,full);
 }
 function result(r,bad,full){
@@ -293,7 +295,11 @@ ta.addEventListener('keydown',e=>{if(/^(Arrow|Home|End|Page)/.test(e.key)||((e.c
 document.addEventListener('keydown',e=>{if(e.key==='Escape'){e.preventDefault();start()}else if(!done&&e.target===document.body&&e.key.length===1&&e.key!==' '&&!e.ctrlKey&&!e.metaKey&&!e.altKey)ta.focus({preventScroll:true})});
 
 // --- history ---
-const keep=()=>store.set('hist',hist);
+const keep=()=>{store.set('hist',hist);where()};
+function where(){
+  const n=hist.filter(h=>!h.ok).length;
+  $('where').textContent=!hist.length?'':!linked?'기록은 이 브라우저에 저장됩니다.':n?`기록 ${n}개는 아직 계정에 저장되지 않아 이 브라우저에만 있습니다.`:'기록이 모두 계정에 저장되어 있습니다.';
+}
 function past(){
   hist.sort((a,b)=>a.t-b.t);
   const any=f=>hist.some(f),S=[['지문 하나를 정확하게','정확도 95% 이상',h=>h.m==='one'&&h.acc>=95],['3분 동안 25 WPM','짧은 시간부터 기준 넘기',h=>h.m==='3'&&h.wpm>=25],['10분 동안 25 WPM','실제 시험과 같은 조건',h=>h.m==='10'&&h.wpm>=25],['10분 동안 35 WPM','긴장해도 남는 여유',h=>h.m==='10'&&h.wpm>=35]];
@@ -303,7 +309,7 @@ function past(){
   $('sum').textContent=L.length?`${L.length}번 연습 · 모두 ${min}분 · 최고 ${Math.max(...L.map(h=>h.wpm)).toFixed(1)} WPM`:'';
   $('log').hidden=!L.length;
   $('rows').innerHTML='<table><thead><tr><th>날짜</th><th>연습</th><th>WPM</th><th>정확도</th><th></th></tr></thead><tbody>'+L.slice(-30).reverse().map(h=>`<tr><td>${new Date(h.t).toLocaleDateString('ko-KR',{year:'2-digit',month:'numeric',day:'numeric'})}</td><td>${h.m==='one'?name(h.k):mname(h.m)}</td><td>${(+h.wpm).toFixed(1)}</td><td>${(+h.acc).toFixed(0)}%</td><td><button data-del="${+h.t}" aria-label="이 기록 지우기">지우기</button></td></tr>`).join('')+'</tbody></table>'+(L.length>30?'<p class="soft">최근 30개만 보여 줍니다.</p>':'');
-  plot(L.slice(-60));
+  plot(L.slice(-60));where();
 }
 let shown=[],width=0;
 function plot(L){
@@ -319,8 +325,9 @@ function plot(L){
   s.onpointerleave=()=>tip.hidden=true;
 }
 $('filt').onclick=e=>{const b=e.target.closest('button');if(b){filt=b.dataset.f;past()}};
-let erase=null;
-$('rows').onclick=e=>{const b=e.target.closest('[data-del]');if(!b)return;const t=+b.dataset.del;hist=hist.filter(h=>h.t!==t);keep();erase?.(t);past();if(!t0||done)choices()};
+$('rows').onclick=e=>{const b=e.target.closest('[data-del]');if(!b)return;const t=+b.dataset.del;hist=hist.filter(h=>h.t!==t);keep();if(window.claude?.use){gone.add(t);store.set('gone',[...gone]);sync?.()}past();if(!t0||done)choices()};
+// Another tab saved or deleted a record: take its list, so that this tab does not write an old one over it.
+addEventListener('storage',e=>{if(e.key==='nzp-gone')gone=new Set(store.get('gone',[]));if(e.key==='nzp-hist'){hist=clean(store.get('hist',[]));past();if(!t0||done)choices()}});
 load();past();
 const ro=new ResizeObserver(()=>{if(shown.length&&Math.abs($('plot').clientWidth-width)>1)plot(shown);show()});ro.observe($('plot'));
 document.fonts?.ready.then(show);if(matchMedia('(pointer:fine)').matches)ta.focus({preventScroll:true});
@@ -329,12 +336,24 @@ document.fonts?.ready.then(show);if(matchMedia('(pointer:fine)').matches)ta.focu
 (async()=>{
   const use=window.claude?.use;if(!use)return;
   const [db,user]=await Promise.all([use('db'),use('user')]);const id=await user?.id();if(!db||!id)return;
-  const path='data/users/'+id,put=async h=>{const{t,wpm,acc,m,k,s}=h;await db.doc(path+'/r'+t).set({t,wpm,acc,m,k,s});h.ok=1;keep()};
-  save=h=>put(h).catch(()=>{});erase=t=>db.doc(path+'/r'+t).delete().catch(()=>{});
-  const q=await db.collection(path).get();if(q.metadata?.fromCache)return;
-  const far=clean(q.docs.map(d=>({...d.data(),ok:1}))),has=new Set(far.map(h=>h.t));
-  const mine=hist.filter(h=>!h.ok&&!has.has(h.t));hist=[...far,...mine];keep();past();if(!t0)choices();
-  for(const h of mine)await put(h);
+  const path='data/users/'+id,doc=t=>db.doc(path+'/r'+t);
+  // One call at a time, in order: a delete never overtakes the save of the same record, and nothing is saved while the list is being read.
+  let line=Promise.resolve();const next=f=>line=line.then(f).catch(()=>{});
+  // Sends whatever the account does not have yet, so a failed save or delete is tried again after the next record and at the next visit.
+  sync=()=>next(async()=>{
+    for(const n of [...gone])try{await doc(n).delete();gone.delete(n);store.set('gone',[...gone])}catch{}
+    for(const {t,wpm,acc,m,k,s} of hist.filter(h=>!h.ok)){
+      if(!hist.some(h=>h.t===t))continue;
+      try{await doc(t).set({t,wpm,acc,m,k,s});const h=hist.find(h=>h.t===t);if(h){h.ok=1;keep()}}catch{}}
+  });
+  linked=true;where();
+  next(async()=>{
+    const q=await db.collection(path).get(),part=q.metadata?.fromCache;
+    const far=clean(q.docs.map(d=>({...d.data(),ok:1}))).filter(h=>!gone.has(h.t)),has=new Set(far.map(h=>h.t));
+    // A saved record that the account no longer has was deleted on another device. A cached answer may be incomplete, so it removes nothing.
+    hist=[...far,...hist.filter(h=>!has.has(h.t)&&(part||!h.ok))];keep();past();if(!t0||done)choices();
+  });
+  sync();
 })().catch(()=>{});
 }
 </script></body></html>
