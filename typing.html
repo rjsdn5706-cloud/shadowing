@@ -42,7 +42,9 @@ section{padding:34px 0;border-bottom:1px solid var(--line)}section:last-child{bo
 .chips{display:flex;flex-wrap:wrap;gap:6px}.chips span{font:600 16px/1.4 "IBM Plex Mono",monospace;background:var(--paper);border:1px solid var(--line);border-radius:6px;padding:5px 10px}
 #tops{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr));gap:8px;margin:16px 0 22px}#tops button{text-align:left;padding:11px 14px;line-height:1.4}#tops small{display:block;font-weight:400;font-size:14px;opacity:.85}#tops [aria-pressed=true]{background:var(--blue);border-color:var(--blue);color:light-dark(#fff,#0c1522)}
 #voc{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:0 28px;margin:8px 0 0}#voc div{border-top:1px solid var(--line);padding:9px 0}#voc dt{font-weight:600}#voc dd{margin:0;color:var(--soft)}
-.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:10px;list-style:none;margin:14px 0 26px;padding:0}.steps li{border:1.5px solid var(--line);border-radius:8px;padding:12px 14px}.steps li.ok{background:var(--blue);border-color:var(--blue);color:light-dark(#fff,#0c1522)}.steps b{display:block}.steps span{font-size:14px}
+.goal{display:flex;flex-wrap:wrap;gap:10px 20px;align-items:center;margin-top:16px}.goal p{flex:1 1 260px;line-height:1.45}.goal p b{display:block;font-size:18px}.goal p span{font-size:14px;color:#e2edfc}
+.goal button{background:var(--yellow);border-color:var(--yellow);color:#10203a}.goal button:hover{border-color:#fff}.goal button:focus-visible{outline-color:#fff}
+.steps{flex:1 0 100%;display:grid;grid-template-columns:repeat(4,1fr);gap:8px;list-style:none;margin:0;padding:0;font-size:14px;line-height:1.35}.steps li{border-top:4px solid #ffffff59;padding-top:6px}.steps li.ok{border-color:var(--yellow)}.steps li[aria-current]{border-color:#fff;font-weight:700}.steps span{display:block}
 .head{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:center}
 #plot{position:relative;margin-top:12px}#plot svg{display:block;width:100%;height:240px}#plot text{fill:var(--soft);font-size:13px}#tip{position:absolute;top:0;pointer-events:none;background:var(--ink);color:var(--bg);border-radius:6px;padding:6px 10px;font-size:14px;white-space:nowrap}
 .empty{background:var(--tint);border-radius:10px;padding:26px 20px;margin-top:12px}
@@ -54,6 +56,7 @@ summary{cursor:pointer;font-weight:600;padding:12px 0}table{width:100%;border-co
 <div class="check" aria-hidden="true"></div>
 <header class="band"><div class="in">
 <div class="top"><h1>경찰 영문 타자 연습</h1><div class="seg" id="modes" role="group" aria-label="연습 방식"></div></div>
+<div class="goal" role="group" aria-label="단계별 목표"><ol class="steps" id="steps"></ol><p id="next"></p><button id="gogoal"></button></div>
 <div class="nums">
 <div><small>타자 속도</small><b class="big"><span id="wpm">0</span><i>WPM</i></b><small>분당 <span id="cpm">0</span>타</small></div>
 <div><small>정확도</small><b id="acc">100%</b></div><div><small id="tl">걸린 시간</small><b id="time">0:00</b></div><div><small>틀린 단어</small><b id="err">0</b></div></div>
@@ -66,8 +69,7 @@ summary{cursor:pointer;font-weight:600;padding:12px 0}table{width:100%;border-co
 <main>
 <section id="res" hidden tabindex="-1"><div class="in" id="resin"></div></section>
 <section><div class="in"><h2>업무별 지문</h2><p class="soft">시간제 연습은 고른 지문에서 시작해 다음 지문으로 이어집니다.</p><div id="tops"></div><h3 id="vt"></h3><dl id="voc"></dl></div></section>
-<section><div class="in"><h2>시험까지 네 단계</h2><ol class="steps" id="steps"></ol>
-<div class="head"><h2>속도 기록</h2><div class="seg" id="filt" role="group" aria-label="기록 고르기"></div></div><p class="soft" id="sum"></p><div id="plot"></div><details id="log"><summary>기록 표로 보기</summary><div id="rows"></div></details></div></section>
+<section><div class="in"><div class="head"><h2>속도 기록</h2><div class="seg" id="filt" role="group" aria-label="기록 고르기"></div></div><p class="soft" id="sum"></p><div id="plot"></div><details id="log"><summary>기록 표로 보기</summary><div id="rows"></div></details></div></section>
 <section><div class="in"><h2>시험 정보와 계산 방식</h2><ul class="facts">
 <li>뉴질랜드 경찰 채용 안내에 따르면 타자 시험은 키보드가 있는 컴퓨터로 보는 10분 베껴 쓰기이고, 최소 속도는 25 WPM입니다. 정확도 기준은 확인하지 못했습니다. 시험은 바뀔 수 있으니 지원 전에 <a href="https://www.newcops.govt.nz/can-i-be-a-cop/recruitment-process/online-testing">공식 온라인 시험 안내</a>를 다시 확인하세요. (2026년 12월 검색 기준)</li>
 <li>이 페이지의 WPM은 맞게 친 글자만 띄어쓰기까지 세어 5글자를 한 단어로 계산합니다. 틀린 채 넘어간 단어는 속도에서 빠지므로, 실제 시험과 점수가 조금 다를 수 있습니다.</li>
@@ -257,15 +259,15 @@ function input(){
 function tick(){if(secs&&spent()>=secs)finish(true);else show()}
 function finish(full){
   if(done)return;const r=score();done=true;clearInterval(timer);ta.disabled=true;$('stop').hidden=true;
-  const bad=[...new Set(words.slice(0,cur).filter((w,i)=>tw[i]!==undefined&&tw[i]!==w).map(w=>w.replace(/^["']+|[.,?"']+$/g,'')))].filter(Boolean);
+  const had=reached(),bad=[...new Set(words.slice(0,cur).filter((w,i)=>tw[i]!==undefined&&tw[i]!==w).map(w=>w.replace(/^["']+|[.,?"']+$/g,'')))].filter(Boolean);
   show();$('wpm').textContent=Math.floor(r.wpm);$('cpm').textContent=Math.floor(r.wpm*5);$('time').textContent=clock(secs&&full?0:secs?secs-r.s:r.s);
   if(full&&!drill){const e={t:Date.now(),wpm:+r.wpm.toFixed(1),acc:+r.acc.toFixed(1),m:mode,k:T[topic][0],s:Math.round(r.s)};hist.push(e);keep();save?.(e);past()}
-  result(r,bad,full);
+  result(r,bad,full,G.filter((g,i)=>!had[i]&&reached()[i]));
 }
-function result(r,bad,full){
+function result(r,bad,full,won){
   const w=r.wpm.toFixed(1),ok=+w>=PASS,ks=Object.entries(weak).sort((a,b)=>b[1]-a[1]).slice(0,6);
   const tip=r.acc<95?'지금은 속도보다 정확도가 먼저입니다. 조금 천천히, 정확도 95%를 목표로 쳐 보세요.':!ok?'정확도는 좋습니다. 같은 지문을 한두 번 더 치며 속도를 올려 보세요.':mode==='10'&&full&&!drill?'실제 시험과 같은 10분 동안 기준을 넘겼습니다. 여유를 두려면 35 WPM을 목표로 하세요.':'기준을 넘겼습니다. 10분 모의시험에서도 이 속도가 유지되는지 확인해 보세요.';
-  $('resin').innerHTML=`<h2>${w} WPM, ${ok?'기준 25를 넘었습니다':'기준까지 '+(PASS-w).toFixed(1)+' 남았습니다'}</h2><p>분당 ${Math.floor(r.wpm*5)}타 · 정확도 ${r.acc.toFixed(1)}% · ${clock(r.s)} 동안 입력${full&&!drill?'':' · 기록에는 넣지 않았습니다'}</p><p style="margin-top:8px">${tip}</p>
+  $('resin').innerHTML=`<h2>${w} WPM, ${ok?'기준 25를 넘었습니다':'기준까지 '+(PASS-w).toFixed(1)+' 남았습니다'}</h2><p>분당 ${Math.floor(r.wpm*5)}타 · 정확도 ${r.acc.toFixed(1)}% · ${clock(r.s)} 동안 입력${full&&!drill?'':' · 기록에는 넣지 않았습니다'}</p>${won.length?`<p style="margin-top:8px"><b>✓ 목표 달성: ${won.map(g=>g[0]).join(', ')}</b></p>`:''}<p style="margin-top:8px">${tip}</p>
   <div class="cols"><div><h3>틀린 단어</h3>${bad.length?`<div class="chips" lang="en">${bad.slice(0,24).map(b=>`<span>${esc(b)}</span>`).join('')}</div>`:'<p>틀린 채 넘어간 단어가 없습니다.</p>'}</div><div><h3>자주 틀린 글자</h3>${ks.length?`<div class="chips">${ks.map(([k,n])=>`<span>${esc(k)} ${n}번</span>`).join('')}</div>`:'<p>오타가 없었습니다.</p>'}</div></div>
   <div class="row">${bad.length?'<button class="go" id="rd">틀린 단어만 연습</button>':''}<button id="ra">다시 치기</button><button id="rn">다음 지문</button></div>`;
   $('res').hidden=false;
@@ -292,12 +294,29 @@ for(const x of['click','focus','keyup'])ta.addEventListener(x,end);
 ta.addEventListener('keydown',e=>{if(/^(Arrow|Home|End|Page)/.test(e.key)||((e.ctrlKey||e.metaKey)&&/^[az]$/i.test(e.key)))e.preventDefault()});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'){e.preventDefault();start()}else if(!done&&e.target===document.body&&e.key.length===1&&e.key!==' '&&!e.ctrlKey&&!e.metaKey&&!e.altKey)ta.focus({preventScroll:true})});
 
+// --- goals ---
+// [short label, full name, why, mode to practise, best-so-far field, target, does this record reach it]. A 10-minute result also proves the 3-minute goal.
+const G=[
+['정확도 95%','지문 하나를 정확도 95%로','속도보다 정확도가 먼저입니다.','one','acc',95,h=>h.acc>=95&&(h.m==='one'||(h.m==='3'||h.m==='10')&&h.wpm>=PASS)],
+['3분 25 WPM','3분 동안 25 WPM','짧은 시간부터 기준을 넘겨 봅니다.','3','wpm',PASS,h=>(h.m==='3'||h.m==='10')&&h.wpm>=PASS],
+['10분 25 WPM','10분 동안 25 WPM','실제 시험의 최소 속도입니다.','10','wpm',PASS,h=>h.m==='10'&&h.wpm>=PASS],
+['10분 35 WPM','10분 동안 35 WPM','긴장해도 남는 여유 목표입니다.','10','wpm',35,h=>h.m==='10'&&h.wpm>=35]];
+const reached=()=>G.map(g=>hist.some(g[6]));
+function goals(){
+  const ok=reached(),n=ok.indexOf(false),g=G[n];
+  $('steps').innerHTML=G.map((x,i)=>`<li class="${ok[i]?'ok':''}"${i===n?' aria-current="step"':''}>${x[0]}<span>${ok[i]?'✓ 달성':i===n?'다음 목표':'아직'}</span></li>`).join('');
+  if(!g){$('next').innerHTML='<b>네 단계를 모두 달성했습니다</b><span>시험 전까지 10분 모의시험으로 속도를 유지하세요.</span>';$('gogoal').textContent='10분 모의시험 다시 하기';return}
+  const u=g[4]==='acc'?'%':' WPM',b=hist.filter(h=>h.m===g[3]).map(h=>+h[g[4]]),top=Math.max(...b);
+  $('next').innerHTML=`<b>다음 목표: ${g[1]}</b><span>${b.length?`지금까지 최고 ${top.toFixed(1)}${u}, ${(g[5]-top).toFixed(1)}${u} 남았습니다.`:g[2]}</span>`;
+  $('gogoal').textContent=mname(g[3])+' 시작';
+}
+$('gogoal').onclick=()=>{drill=null;mode=G[reached().indexOf(false)]?.[3]||'10';store.set('mode',mode);start()};
+
 // --- history ---
 const keep=()=>store.set('hist',hist);
 function past(){
   hist.sort((a,b)=>a.t-b.t);
-  const any=f=>hist.some(f),S=[['지문 하나를 정확하게','정확도 95% 이상',h=>h.m==='one'&&h.acc>=95],['3분 동안 25 WPM','짧은 시간부터 기준 넘기',h=>h.m==='3'&&h.wpm>=25],['10분 동안 25 WPM','실제 시험과 같은 조건',h=>h.m==='10'&&h.wpm>=25],['10분 동안 35 WPM','긴장해도 남는 여유',h=>h.m==='10'&&h.wpm>=35]];
-  $('steps').innerHTML=S.map(s=>{const k=any(s[2]);return `<li class="${k?'ok':''}"><b>${s[0]}</b><span>${s[1]} · ${k?'✓ 달성':'아직'}</span></li>`}).join('');
+  goals();
   $('filt').innerHTML=[['all','전체'],['10','10분만']].map(f=>`<button data-f="${f[0]}" aria-pressed="${f[0]===filt}">${f[1]}</button>`).join('');
   const L=hist.filter(h=>filt==='all'||h.m===filt),min=Math.round(L.reduce((a,h)=>a+(+h.s||0),0)/60);
   $('sum').textContent=L.length?`${L.length}번 연습 · 모두 ${min}분 · 최고 ${Math.max(...L.map(h=>h.wpm)).toFixed(1)} WPM`:'';
